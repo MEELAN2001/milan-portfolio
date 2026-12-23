@@ -20,7 +20,21 @@ const BG = '#12110f';
 const TEXT = '#fafaf8';
 const MUTED = '#a8a396';
 
-export function renderOgImage() {
+/**
+ * `overrides` lets a route (e.g. a blog post) swap in its own eyebrow/title/
+ * subtitle/footer while keeping the same card chrome — so every page gets a
+ * tailored, high-CTR social preview instead of one generic image site-wide.
+ */
+export function renderOgImage(overrides = {}) {
+  const {
+    eyebrow = site.roleLong,
+    title = site.name,
+    subtitle = 'Playwright · API Testing · K6 & JMeter · CI/CD',
+    footerLeft = `${site.employer.name} — ${site.employer.city}, ${site.employer.regionCode}`,
+    footerSub = `Remote from ${site.base.city}, ${site.base.country}`,
+    titleFontSize = 92,
+  } = overrides;
+
   return new ImageResponse(
     (
       <div
@@ -73,7 +87,7 @@ export function renderOgImage() {
               textTransform: 'uppercase',
             }}
           >
-            {site.roleLong}
+            {eyebrow}
           </div>
         </div>
 
@@ -82,14 +96,14 @@ export function renderOgImage() {
           <div
             style={{
               color: TEXT,
-              fontSize: 92,
+              fontSize: titleFontSize,
               fontWeight: 700,
               lineHeight: 1.05,
               letterSpacing: -2,
               display: 'flex',
             }}
           >
-            {site.name}
+            {title}
           </div>
           <div
             style={{
@@ -101,7 +115,7 @@ export function renderOgImage() {
               display: 'flex',
             }}
           >
-            Playwright · API Testing · K6 &amp; JMeter · CI/CD
+            {subtitle}
           </div>
         </div>
 
@@ -117,10 +131,10 @@ export function renderOgImage() {
         >
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <div style={{ color: TEXT, fontSize: 26, display: 'flex' }}>
-              {site.employer.name} — {site.employer.city}, {site.employer.regionCode}
+              {footerLeft}
             </div>
             <div style={{ color: MUTED, fontSize: 22, marginTop: 6, display: 'flex' }}>
-              Remote from {site.base.city}, {site.base.country}
+              {footerSub}
             </div>
           </div>
           <div style={{ color: ACCENT, fontSize: 24, display: 'flex' }}>

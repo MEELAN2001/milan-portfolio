@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 
@@ -10,12 +12,19 @@ const links = [
   { href: '#skills', label: 'Skills' },
   { href: '#projects', label: 'Projects' },
   { href: '#education', label: 'Education' },
+  { href: '#faq', label: 'FAQ' },
+  { href: '/blog', label: 'Blog' },
   { href: '#contact', label: 'Contact' },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  // On the homepage, "#about" scrolls in place. Anywhere else (e.g. /blog)
+  // it needs to navigate back to the homepage first, so prefix it with '/'.
+  const resolveHref = (href) => (href.startsWith('#') && pathname !== '/' ? `/${href}` : href);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -34,14 +43,14 @@ export default function Navbar() {
 
   return (
     <nav className={scrolled ? 'nav-scrolled' : ''}>
-      <a href="#" className="nav-logo" onClick={() => setOpen(false)}>
+      <Link href="/" className="nav-logo" onClick={() => setOpen(false)}>
         MBT<span>.dev</span>
-      </a>
+      </Link>
 
       <ul className="nav-links">
         {links.map(({ href, label }) => (
           <li key={href}>
-            <a href={href}>{label}</a>
+            <Link href={resolveHref(href)}>{label}</Link>
           </li>
         ))}
       </ul>
@@ -75,9 +84,9 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25, delay: i * 0.04 }}
                 >
-                  <a href={href} onClick={() => setOpen(false)}>
+                  <Link href={resolveHref(href)} onClick={() => setOpen(false)}>
                     {label}
-                  </a>
+                  </Link>
                 </motion.li>
               ))}
             </ul>

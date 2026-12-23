@@ -1,11 +1,30 @@
 import './globals.css';
+import { Fraunces, Space_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
-import { site, absolute } from '@/data/site';
-import { experiences } from '@/data/experience';
+import { site } from '@/data/site';
 import ChatWidget from '@/components/chat/ChatWidget';
 
-const TITLE = 'Milan Bomjan | QA Automation Engineer — Playwright, K6, CI/CD';
-const DESCRIPTION =
+// Self-hosted via next/font: removes the render-blocking request to
+// fonts.googleapis.com, which was costing LCP/FCP (and therefore ranking —
+// Core Web Vitals are a confirmed Google ranking signal).
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  weight: 'variable',
+  display: 'swap',
+  variable: '--font-display',
+});
+
+const spaceMono = Space_Mono({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  display: 'swap',
+  variable: '--font-mono',
+});
+
+// Exported so the homepage (app/page.js) can reuse the exact same strings in
+// its JSON-LD — one source of truth instead of two copies drifting apart.
+export const TITLE = 'Milan Bomjan | QA Automation Engineer — Playwright, K6, CI/CD';
+export const DESCRIPTION =
   'QA Automation Engineer at Orion Tech Solutions, working remotely from Kathmandu with US teams. Playwright, API testing, performance testing (K6, JMeter) and CI/CD.';
 
 /** @type {import("next").Metadata} */
@@ -105,124 +124,14 @@ export const viewport = {
   colorScheme: 'light',
 };
 
-const currentRole = experiences.find((e) => e.current);
-
-/**
- * A connected @graph rather than a bare Person: search engines resolve the
- * @id references into one entity, which is what earns the knowledge-panel /
- * rich-result treatment. A lone Person node has far weaker signal.
- */
-function buildJsonLd() {
-  const personId = absolute('/#person');
-  const websiteId = absolute('/#website');
-  const employerId = `${site.employer.url}#organization`;
-
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Person',
-        '@id': personId,
-        name: site.name,
-        givenName: 'Milan',
-        familyName: 'Bomjan Tamang',
-        jobTitle: currentRole?.role ?? site.role,
-        description: DESCRIPTION,
-        url: site.url,
-        image: {
-          '@type': 'ImageObject',
-          '@id': absolute('/#profile-photo'),
-          url: absolute('/profile.jpg'),
-          width: 400,
-          height: 490,
-          caption: site.name,
-        },
-        email: `mailto:${site.email}`,
-        telephone: site.phoneE164,
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: site.base.city,
-          addressCountry: site.base.countryCode,
-        },
-        homeLocation: {
-          '@type': 'Place',
-          name: `${site.base.city}, ${site.base.country}`,
-          geo: {
-            '@type': 'GeoCoordinates',
-            latitude: site.base.latitude,
-            longitude: site.base.longitude,
-          },
-        },
-        worksFor: { '@id': employerId },
-        hasOccupation: {
-          '@type': 'Occupation',
-          name: site.role,
-          occupationalCategory: '15-1253.00', // O*NET: Software QA Analysts and Testers
-          skills: site.expertise.join(', '),
-          occupationLocation: {
-            '@type': 'City',
-            name: `${site.employer.city}, ${site.employer.region}`,
-          },
-        },
-        alumniOf: {
-          '@type': 'CollegeOrUniversity',
-          name: site.education.school,
-          url: site.education.url,
-        },
-        knowsAbout: site.expertise,
-        knowsLanguage: [
-          { '@type': 'Language', name: 'English' },
-          { '@type': 'Language', name: 'Nepali' },
-        ],
-        sameAs: [site.socials.github, site.socials.linkedin, site.socials.facebook, site.socials.instagram],
-      },
-      {
-        '@type': 'Organization',
-        '@id': employerId,
-        name: site.employer.name,
-        url: site.employer.url,
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: site.employer.city,
-          addressRegion: site.employer.regionCode,
-          addressCountry: site.employer.countryCode,
-        },
-      },
-      {
-        '@type': 'WebSite',
-        '@id': websiteId,
-        url: site.url,
-        name: `${site.name} — ${site.roleLong}`,
-        description: DESCRIPTION,
-        inLanguage: 'en',
-        publisher: { '@id': personId },
-      },
-      {
-        '@type': 'ProfilePage',
-        '@id': absolute('/#webpage'),
-        url: site.url,
-        name: TITLE,
-        description: DESCRIPTION,
-        isPartOf: { '@id': websiteId },
-        about: { '@id': personId },
-        mainEntity: { '@id': personId },
-        primaryImageOfPage: { '@id': absolute('/#profile-photo') },
-        inLanguage: 'en',
-      },
-    ],
-  };
-}
-
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="no-js" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`no-js ${fraunces.variable} ${spaceMono.variable}`}
+      suppressHydrationWarning
+    >
       <body>
-        <script
-          type="application/ld+json"
-          // Structured data must ship in the HTML for crawlers that do not
-          // execute JS, so it is inlined rather than loaded via next/script.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd()) }}
-        />
         <script
           // Runs synchronously before first paint. Scroll-reveal animations
           // (see Reveal.jsx) render server-side with opacity:0, so if this

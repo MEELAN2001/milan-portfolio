@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { site } from '@/data/site';
 
 export default function Footer() {
@@ -8,7 +9,7 @@ export default function Footer() {
         {site.base.city}, {site.base.country} — working remotely with US teams
       </p>
       <p className="footer-text">
-        Built with <span>Next.js</span>
+        <Link href="/blog" className="about-link">Blog</Link> · Built with <span>Next.js</span>
       </p>
     </footer>
   );
