@@ -19,19 +19,19 @@ export const skillCategories = [
     id: 3,
     icon: 'Terminal',
     title: 'Languages & DevOps',
-    items: ['JavaScript', 'Python', 'Git', 'GitHub Actions', 'Jenkins', 'CI/CD Pipelines'],
+    items: ['JavaScript', 'Java', 'Python', 'C', 'HTML', 'CSS', 'MySQL', 'Git', 'GitHub Actions', 'Jenkins', 'CI/CD Pipelines'],
   },
   {
     id: 4,
     icon: 'ClipboardCheck',
     title: 'Testing Expertise',
-    items: ['Test Case Design', 'Regression Testing', 'Smoke Testing', 'Cross-Browser Testing', 'API Testing', 'Manual Testing', 'STLC'],
+    items: ['Test Case Design', 'Regression Testing', 'Smoke Testing', 'Sanity Testing', 'System Testing', 'Non-Functional Testing', 'Validation & Verification', 'Stress Testing', 'Responsive Testing', 'Cross-Browser Testing', 'API Testing', 'Manual Testing', 'STLC'],
   },
   {
     id: 5,
     icon: 'ShieldCheck',
     title: 'Security & Best Practices',
-    items: ['Burp Suite', 'Security Testing', 'Test Documentation', 'OWASP', 'Defect Management', 'SDLC'],
+    items: ['Kali Linux', 'Burp Suite', 'Nmap', 'Security Testing', 'Test Documentation', 'OWASP', 'Defect Management', 'SDLC'],
   },
   {
     id: 6,

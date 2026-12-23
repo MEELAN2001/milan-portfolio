@@ -30,7 +30,7 @@ export const site = {
 
   /** Current employer. Remote role for a US-based company. */
   employer: {
-    name: 'Orion Tech Solutions',
+    name: 'Orion Tech Solutions LLC',
     url: 'https://oriontsolutions.com/',
     city: 'Miami',
     region: 'Florida',
